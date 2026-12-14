@@ -26,7 +26,7 @@ class PersonaClickConfigAppDomainTest {
 
     @Test
     fun `the host of API v3 is app personaclick ru unless the config says otherwise`() {
-        assertEquals("app.personaclick.ru", PersonaClickConfig("shop").appDomain)
+        assertEquals("app.personaclick.com", PersonaClickConfig("shop").appDomain)
         assertEquals("app.cluster.example", PersonaClickConfig("shop", appDomain = "app.cluster.example").appDomain)
         assertFalse(PersonaClickConfig("shop") == PersonaClickConfig("shop", appDomain = "app.cluster.example"))
         assertEquals("app.cluster.example", PersonaClickConfig("shop", appDomain = "app.cluster.example").copy(shopId = "other").appDomain)
@@ -43,7 +43,7 @@ class PersonaClickConfigAppDomainTest {
             PersonaClickConfig("shop", "api.example", "flutter", false, true, false, "TAG", false, LogLevel.DEBUG, "key", "did-1", true),
             made,
         )
-        assertEquals("app.personaclick.ru", made.appDomain)
+        assertEquals("app.personaclick.com", made.appDomain)
     }
 
     @Test

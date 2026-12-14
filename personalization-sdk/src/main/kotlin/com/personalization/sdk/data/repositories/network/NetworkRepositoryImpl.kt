@@ -28,7 +28,7 @@ class NetworkRepositoryImpl @Inject constructor(
 
     /**
      * The host of API v3 (`PersonaClickConfig.appDomain`) for the legacy core's paths under `api/v3/`;
-     * `app.personaclick.ru` without one. The new core gets its own in [useCoreV2].
+     * `app.personaclick.com` without one. The new core gets its own in [useCoreV2].
      */
     @Volatile
     internal var appDomain: String? = null
@@ -86,7 +86,7 @@ class NetworkRepositoryImpl @Inject constructor(
     /**
      * Sends this instance's requests through the new core from now on. [attach] runs before the core
      * takes any request: it gives the core its `/init`, so no request goes without waiting for it.
-     * [appDomain] is the host of API v3 (`PersonaClickConfig.appDomain`), `app.personaclick.ru` without one.
+     * [appDomain] is the host of API v3 (`PersonaClickConfig.appDomain`), `app.personaclick.com` without one.
      */
     internal fun useCoreV2(
         shopId: String,

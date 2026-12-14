@@ -181,7 +181,7 @@ class PopupsV3 internal constructor(private val sdk: SDK) {
 
     companion object {
         /** Хост ЛК по умолчанию. */
-        const val DEFAULT_APP_HOST = "app.personaclick.ru"
+        const val DEFAULT_APP_HOST = "app.personaclick.com"
     }
 }
 

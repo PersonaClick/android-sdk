@@ -69,7 +69,7 @@ class PopupV3ActionsTest {
             sdk = sdk,
             popupId = 9106,
             transport = transport,
-            appHost = { "app.personaclick.ru" },
+            appHost = { "app.personaclick.com" },
             linkHandler = { linkHandler },
             productHandler = { productHandler },
             texts = { texts },

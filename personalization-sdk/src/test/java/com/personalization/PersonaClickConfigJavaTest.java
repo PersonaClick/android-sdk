@@ -49,7 +49,7 @@ public class PersonaClickConfigJavaTest {
 
         assertEquals("did-from-rn", config.getDeviceId());
         assertTrue(config.getSendAdvertisingId());
-        assertEquals("app.personaclick.ru", config.getAppDomain());
+        assertEquals("app.personaclick.com", config.getAppDomain());
     }
 
     @Test

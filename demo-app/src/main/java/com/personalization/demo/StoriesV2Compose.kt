@@ -35,7 +35,7 @@ import com.personalization.ui.widgets.PersonalizationStoriesController
 import com.personalization.ui.widgets.PersonalizationStoriesWidget
 
 /** API v3 host of the "Stories V2 with Sharing" block, of the stories link field and of deep links. */
-internal const val STORIES_API_V3_DOMAIN = "app.personaclick.ru"
+internal const val STORIES_API_V3_DOMAIN = "app.personaclick.com"
 
 /**
  * The demo's own link scheme (see the intent filters of MainActivity in the manifest): stories links
