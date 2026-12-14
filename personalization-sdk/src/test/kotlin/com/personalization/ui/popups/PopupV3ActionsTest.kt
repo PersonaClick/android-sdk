@@ -209,10 +209,10 @@ class PopupV3ActionsTest {
         handler.openLink("personaclickdemo://sale")
         handler.openLink("javascript:alert(1)")
         handler.openLink("  ")
-        assertEquals(listOf("personaclickdemo://sale"), links)
+        assertEquals(listOf("personaclickdemo://sale?recommended_by=popup&recommended_code=9106"), links)
         assertEquals(1, navigated)
         handler.openLink("https://demo.personaclick.ru/")
-        assertEquals("https://demo.personaclick.ru/", shadowOf(app as Application).nextStartedActivity.dataString)
+        assertEquals("https://demo.personaclick.ru/?recommended_by=popup&recommended_code=9106", shadowOf(app as Application).nextStartedActivity.dataString)
         assertEquals(1, navigated)
         assertEquals(0, closed)
     }
@@ -244,10 +244,10 @@ class PopupV3ActionsTest {
         render("element-promo-code.json", mapOf("promo_code" to "ABC123")).tap("el-promo-personal")
         assertEquals(
             listOf(
-                "personaclickdemo://sale?from=android",
-                "https://demo.personaclick.ru/sale",
-                "https://demo.personaclick.ru/product/141206",
-                "personaclickdemo://cart?promo=ABC123"
+                "personaclickdemo://sale?from=android&recommended_by=popup&recommended_code=9106",
+                "https://demo.personaclick.ru/sale?recommended_by=popup&recommended_code=9106",
+                "https://demo.personaclick.ru/product/141206?recommended_by=popup&recommended_code=9106",
+                "personaclickdemo://cart?promo=ABC123&recommended_by=popup&recommended_code=9106"
             ),
             links
         )
@@ -261,11 +261,11 @@ class PopupV3ActionsTest {
     fun `a link the host declined, or without a handler, goes to the system and the popup stays`() {
         linkHandler = { url -> links += url; false }
         render("element-button.json").tap("el-btn-link")
-        assertEquals(listOf("personaclickdemo://sale?from=android"), links)
-        assertEquals("personaclickdemo://sale?from=android", shadowOf(app as Application).nextStartedActivity.dataString)
+        assertEquals(listOf("personaclickdemo://sale?from=android&recommended_by=popup&recommended_code=9106"), links)
+        assertEquals("personaclickdemo://sale?from=android&recommended_by=popup&recommended_code=9106", shadowOf(app as Application).nextStartedActivity.dataString)
         linkHandler = null
         render("element-text.json").tap("el-text-full")
-        assertEquals("https://demo.personaclick.ru/sale", shadowOf(app as Application).nextStartedActivity.dataString)
+        assertEquals("https://demo.personaclick.ru/sale?recommended_by=popup&recommended_code=9106", shadowOf(app as Application).nextStartedActivity.dataString)
         assertEquals(listOf("click", "click"), events.map { it.second })
         assertEquals(0, navigated)
         assertEquals(0, closed)
@@ -275,7 +275,7 @@ class PopupV3ActionsTest {
     fun `a failing link handler counts as declined`() {
         linkHandler = { throw IllegalStateException("host bug") }
         render("element-button.json").tap("el-btn-link")
-        assertEquals("personaclickdemo://sale?from=android", shadowOf(app as Application).nextStartedActivity.dataString)
+        assertEquals("personaclickdemo://sale?from=android&recommended_by=popup&recommended_code=9106", shadowOf(app as Application).nextStartedActivity.dataString)
         assertEquals(listOf("click"), events.map { it.second })
         assertEquals(0, navigated)
         assertEquals(0, closed)
@@ -295,7 +295,7 @@ class PopupV3ActionsTest {
         assertEquals(1, navigated)
         // Не взял товар — его ссылку берёт обработчик ссылок, и попап тоже уходит.
         handler.product(PersonalizationProduct(id = "2", name = "B", price = "1", url = "personaclickdemo://p/2"))
-        assertEquals("personaclickdemo://p/2", links.last())
+        assertEquals("personaclickdemo://p/2?recommended_by=popup&recommended_code=9106", links.last())
         assertEquals(2, navigated)
         handler.close()
         assertEquals(1, closed)
@@ -306,10 +306,10 @@ class PopupV3ActionsTest {
         linkHandler = { url -> links += url; false }
         productHandler = { throw IllegalStateException("host bug") }
         handler.product(PersonalizationProduct(id = "1", name = "A", price = "1", url = "https://demo.personaclick.ru/p/1", deeplink = "personaclickdemo://p/1"))
-        assertEquals("personaclickdemo://p/1", links.last())
+        assertEquals("personaclickdemo://p/1?recommended_by=popup&recommended_code=9106", links.last())
         productHandler = null
         handler.product(PersonalizationProduct(id = "2", name = "B", price = "1", url = "personaclickdemo://p/2", deeplink = " "))
-        assertEquals("personaclickdemo://p/2", links.last())
+        assertEquals("personaclickdemo://p/2?recommended_by=popup&recommended_code=9106", links.last())
         assertEquals(listOf("click", "click"), events.map { it.second })
         assertEquals(0, navigated)
         assertEquals(0, closed)
