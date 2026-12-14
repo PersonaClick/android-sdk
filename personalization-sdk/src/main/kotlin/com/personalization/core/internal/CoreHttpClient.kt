@@ -382,11 +382,11 @@ internal class CoreHttpClient(
 
         /** The paths of API v3, which live on the host of `PersonaClickConfig.appDomain`. */
         const val API_V3_PATH = "api/v3/"
-        private const val DEFAULT_APP_DOMAIN = "app.personaclick.ru"
+        private const val DEFAULT_APP_DOMAIN = "app.personaclick.com"
 
         /**
          * The base URL of API v3 for [appDomain] (`PersonaClickConfig.appDomain`): `https://` unless it names its
-         * scheme, a trailing slash; a missing or blank one is `app.personaclick.ru`. Throws for a scheme other than
+         * scheme, a trailing slash; a missing or blank one is `app.personaclick.com`. Throws for a scheme other than
          * `http` or `https`: read when a request is built, it fails that request only.
          */
         fun appUrlOf(appDomain: String?): String = DomainFormattingUtils.formatApiDomain(

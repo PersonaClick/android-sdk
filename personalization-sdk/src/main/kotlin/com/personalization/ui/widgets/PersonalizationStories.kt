@@ -66,7 +66,7 @@ class PersonalizationStories @JvmOverloads constructor(
     // --- v3: за своим шлюзом ([InternalPersonalizationV3Api]) и скрыто от Java ----------------
 
     /**
-     * Хост API v3 этого виджета, без схемы (`app.personaclick.ru`): блок, события и «Поделиться» —
+     * Хост API v3 этого виджета, без схемы (`app.personaclick.com`): блок, события и «Поделиться» —
      * на v3. `null` — глобальный [Companion.apiV3Domain], а без него старое API. Соседние
      * виджеты друг на друга не влияют. Менять до показа или вызвать [reload]. Ссылку
      * «Поделиться» открывает [handleLink]. На v3 рисуются и опросы слайдов: ответы уходят на тот
@@ -325,7 +325,7 @@ class PersonalizationStories @JvmOverloads constructor(
 
         /**
          * Хост API v3 по умолчанию, без схемы, как `PersonaClickConfig.apiDomain`, например
-         * `app.personaclick.ru`: для виджетов, [show] и [handleLink] без своего `apiV3Domain`. Задан —
+         * `app.personaclick.com`: для виджетов, [show] и [handleLink] без своего `apiV3Domain`. Задан —
          * их запросы (лента, кампания по ссылке, события) идут на `https://{apiV3Domain}`, а у
          * слайдов со ссылкой появляется «Поделиться». `null` — старые `stories/{code}` и
          * `track/stories`. Задавать до показа сторис.

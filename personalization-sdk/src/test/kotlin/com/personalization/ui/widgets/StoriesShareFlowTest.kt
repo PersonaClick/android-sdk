@@ -56,7 +56,7 @@ class StoriesShareFlowTest {
             requests += Triple(method, url, body)
             if (method == "GET") answer(url) else StoriesApiV3.Response(200, """{"status":"success"}""")
         }
-        PersonalizationStories.apiV3Domain = "app.personaclick.ru"
+        PersonalizationStories.apiV3Domain = "app.personaclick.com"
     }
 
     @After
@@ -84,7 +84,7 @@ class StoriesShareFlowTest {
     fun `the link opens its campaign at the slide of the link and reports shared_open once`() {
         assertTrue(handle(LINK))
 
-        assertEquals("https://app.personaclick.ru/api/v3/storefront/stories/main/story/40?$IDENTITY&slide_id=37", requests[0].second)
+        assertEquals("https://app.personaclick.com/api/v3/storefront/stories/main/story/40?$IDENTITY&slide_id=37", requests[0].second)
         val viewer = ShadowDialog.getLatestDialog() as PersonalizationStoriesViewer
         assertEquals(1, navigation(viewer).progress.current)
         assertEquals(listOf("shared_open:37", "view:37"), events().sorted())
@@ -149,7 +149,7 @@ class StoriesShareFlowTest {
         PersonalizationStories.show(context = activity, code = "main", sdk = sdk, imageLoader = { _, _ -> })
         idle()
 
-        assertEquals("https://app.personaclick.ru/api/v3/storefront/stories/main?$IDENTITY", requests[0].second)
+        assertEquals("https://app.personaclick.com/api/v3/storefront/stories/main?$IDENTITY", requests[0].second)
         verify(exactly = 0) { manager.requestStories(any(), any<OnApiCallbackListener>()) }
         assertEquals(listOf("view:39_0"), events())
     }
@@ -159,7 +159,7 @@ class StoriesShareFlowTest {
         val viewer = PersonalizationStoriesViewer(activity, StoriesApiV3.parse(PRODUCTS)).apply {
             code = "main"
             sdk = this@StoriesShareFlowTest.sdk
-            apiV3Domain = "app.personaclick.ru"
+            apiV3Domain = "app.personaclick.com"
             imageLoader = { _, _ -> }
             // The slide must not run out while the test taps it.
             pause()
@@ -223,7 +223,7 @@ class StoriesShareFlowTest {
     @Test
     fun `on api v3 a story with nothing to show stays in the bar, opening it shows the next one and views it`() {
         answer = { StoriesApiV3.Response(200, SKIPPING) }
-        val widget = widget(apiV3Domain = "app.personaclick.ru")
+        val widget = widget(apiV3Domain = "app.personaclick.com")
         assertEquals(listOf(60, 61), widget.stories.map { it.id })
         assertEquals(2, widget.bar.items.size)
 
@@ -430,7 +430,7 @@ class StoriesShareFlowTest {
         val viewer = PersonalizationStoriesViewer(activity, stories).apply {
             code = "main"
             sdk = this@StoriesShareFlowTest.sdk
-            apiV3Domain = "app.personaclick.ru"
+            apiV3Domain = "app.personaclick.com"
             imageLoader = { _, _ -> }
             setOnDismissListener { closed++ }
         }
@@ -547,7 +547,7 @@ class StoriesShareFlowTest {
         PersonalizationStoriesViewer(activity, stories).apply {
             code = "main"
             sdk = this@StoriesShareFlowTest.sdk
-            apiV3Domain = "app.personaclick.ru"
+            apiV3Domain = "app.personaclick.com"
             imageLoader = { _, _ -> }
             onClickListener = clicks
             // The slide must not run out while the test taps it.
@@ -573,7 +573,7 @@ class StoriesShareFlowTest {
         PersonalizationStories.show(context = activity, code = "main", sdk = sdk, imageLoader = { _, _ -> })
         idle()
 
-        assertEquals("https://app.personaclick.ru/api/v3/storefront/stories/main?$IDENTITY&testmode=true", requests[0].second)
+        assertEquals("https://app.personaclick.com/api/v3/storefront/stories/main?$IDENTITY&testmode=true", requests[0].second)
         assertEquals(listOf("view:39_0"), events(testMode = true))
     }
 

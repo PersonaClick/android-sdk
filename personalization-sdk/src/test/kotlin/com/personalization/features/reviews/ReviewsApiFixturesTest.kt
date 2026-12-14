@@ -232,8 +232,8 @@ class ReviewsApiFixturesTest {
 
     @Test
     fun `the host of API v3 is app personaclick ru unless appDomain names another`() {
-        assertEquals("https://app.personaclick.ru/", CoreHttpClient.appUrlOf(null))
-        assertEquals("https://app.personaclick.ru/", CoreHttpClient.appUrlOf(" "))
+        assertEquals("https://app.personaclick.com/", CoreHttpClient.appUrlOf(null))
+        assertEquals("https://app.personaclick.com/", CoreHttpClient.appUrlOf(" "))
         assertEquals("https://app.cluster.example/", CoreHttpClient.appUrlOf("app.cluster.example"))
         assertEquals("https://app.cluster.example/", CoreHttpClient.appUrlOf("https://app.cluster.example/"))
     }

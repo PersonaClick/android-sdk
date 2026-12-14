@@ -134,18 +134,18 @@ class StoriesShareTest {
         val link = StoriesShare.Link("main", 40, "37")
         val identity = StoriesApiV3.Identity("shop1", "did1", sid = "s 1", segment = "A", stream = "android")
         assertEquals(
-            "https://app.personaclick.ru/api/v3/storefront/stories/main?shop_id=shop1&did=did1&sid=s+1&segment=A&stream=android",
-            StoriesApiV3.feedUrl("app.personaclick.ru", "main", identity)
+            "https://app.personaclick.com/api/v3/storefront/stories/main?shop_id=shop1&did=did1&sid=s+1&segment=A&stream=android",
+            StoriesApiV3.feedUrl("app.personaclick.com", "main", identity)
         )
         assertEquals(
-            "https://app.personaclick.ru/api/v3/storefront/stories/main/story/40?shop_id=shop1&did=did1&sid=s+1&segment=A&stream=android&slide_id=37",
-            StoriesApiV3.storyUrl("https://app.personaclick.ru/", link, identity)
+            "https://app.personaclick.com/api/v3/storefront/stories/main/story/40?shop_id=shop1&did=did1&sid=s+1&segment=A&stream=android&slide_id=37",
+            StoriesApiV3.storyUrl("https://app.personaclick.com/", link, identity)
         )
         assertEquals(
-            "https://app.personaclick.ru/api/v3/storefront/stories/main/story/40?shop_id=shop1&did=did1&sid=&segment=&testmode=true",
-            StoriesApiV3.storyUrl(" app.personaclick.ru ", link.copy(slideId = null), StoriesApiV3.Identity("shop1", "did1", testMode = true))
+            "https://app.personaclick.com/api/v3/storefront/stories/main/story/40?shop_id=shop1&did=did1&sid=&segment=&testmode=true",
+            StoriesApiV3.storyUrl(" app.personaclick.com ", link.copy(slideId = null), StoriesApiV3.Identity("shop1", "did1", testMode = true))
         )
-        assertEquals("https://app.personaclick.ru/api/v3/storefront/stories/a%20b/events", StoriesApiV3.eventsUrl("app.personaclick.ru", "a b"))
+        assertEquals("https://app.personaclick.com/api/v3/storefront/stories/a%20b/events", StoriesApiV3.eventsUrl("app.personaclick.com", "a b"))
     }
 
     private fun story(json: String) = Story(JSONObject(json))

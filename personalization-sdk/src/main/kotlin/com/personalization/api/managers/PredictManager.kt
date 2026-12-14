@@ -7,7 +7,7 @@ interface PredictManager {
 
     /**
      * The predicted purchase probability for the customer of this device (`GET
-     * /api/v3/cdp/users/probability-to-purchase` on `PersonaClickConfig.appDomain`, `app.personaclick.ru` unless the shop's
+     * /api/v3/cdp/users/probability-to-purchase` on `PersonaClickConfig.appDomain`, `app.personaclick.com` unless the shop's
      * cluster has its own). It waits for the device's `did`. A customer the server does not know has
      * `probability` 0 and an empty `clientId`.
      *

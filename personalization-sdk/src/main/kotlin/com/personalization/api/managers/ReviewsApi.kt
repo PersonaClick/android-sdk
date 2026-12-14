@@ -18,7 +18,7 @@ import com.personalization.core.SdkException
  * own form and sends it with a `create…` method; the SDK adds `did` and the other common fields itself,
  * and the server finds the customer by the device's `did`. Nothing here takes a contact or the shop's secret.
  *
- * The polls go to the host of API v3, `PersonaClickConfig.appDomain` (`app.personaclick.ru` unless the shop's cluster
+ * The polls go to the host of API v3, `PersonaClickConfig.appDomain` (`app.personaclick.com` unless the shop's cluster
  * has its own); the reviews of products to the API's host, `PersonaClickConfig.apiDomain`.
  *
  * For the Flutter and React Native bridges: it runs on the new core only (`PersonaClick.initializeBridge`). On

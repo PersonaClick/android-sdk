@@ -46,7 +46,7 @@ import com.personalization.logs.SdkLogs
  * device-level data (A/B group, push token, advertising id) is the app's and has no prefix. Android's
  * Auto Backup restores these files on the user's new device, the `did` among them; see
  * [SDK.deleteUserCredentials] for the files an app excludes from its backup rules to avoid that.
- * @property appDomain the host of API v3, without a scheme: `app.personaclick.ru`, unless the shop's cluster has
+ * @property appDomain the host of API v3, without a scheme: `app.personaclick.com`, unless the shop's cluster has
  * its own. The SDK's methods that call API v3 go there. Popups v3 and stories v3 keep their own settings
  * of it (`sdk.popups.appHost`, `PersonalizationStories.apiV3Domain`).
  *
@@ -75,7 +75,7 @@ data class PersonaClickConfig @JvmOverloads constructor(
     val storageKey: String? = null,
     val deviceId: String? = null,
     val sendAdvertisingId: Boolean = false,
-    val appDomain: String = "app.personaclick.ru",
+    val appDomain: String = "app.personaclick.com",
 ) {
 
     /**
